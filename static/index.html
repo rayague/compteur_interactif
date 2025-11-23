@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compteur Partagé — Polling vs WebSocket</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen flex items-center justify-center p-4">
+  
+  <div class="w-full max-w-6xl">
+    
+    <!-- Header -->
+    <header class="text-center mb-12">
+      <h1 class="text-5xl md:text-6xl font-bold text-white mb-3 tracking-tight">
+        Compteur Partagé en Temps Réel
+      </h1>
+      <p class="text-purple-300 text-lg">Comparez les performances : Polling vs WebSocket</p>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="grid md:grid-cols-2 gap-6 mb-8">
+      
+      <!-- Polling Section -->
+      <section class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 border border-white/20 shadow-2xl hover:scale-[1.02] transition-transform duration-300">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+            <span class="text-3xl">🔄</span>
+            Polling
+          </h2>
+          <span class="bg-orange-500/20 text-orange-300 text-xs font-semibold px-3 py-1 rounded-full border border-orange-500/30">
+            Mise à jour toutes les 5s
+          </span>
+        </div>
+
+        <div class="flex items-center justify-center gap-8 my-10">
+          <button id="poll-dec" 
+                  class="w-16 h-16 bg-gradient-to-br from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white text-3xl font-bold rounded-2xl shadow-lg hover:shadow-red-500/50 transition-all duration-200 hover:scale-110 active:scale-95">
+            −
+          </button>
+          
+          <div id="poll-value" 
+               class="text-7xl font-extrabold text-white tabular-nums min-w-[120px] text-center">
+            0
+          </div>
+          
+          <button id="poll-inc" 
+                  class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white text-3xl font-bold rounded-2xl shadow-lg hover:shadow-green-500/50 transition-all duration-200 hover:scale-110 active:scale-95">
+            +
+          </button>
+        </div>
+
+        <div class="bg-black/20 rounded-xl p-4 border border-white/10">
+          <p class="text-purple-200 text-sm text-center">
+            <span class="font-semibold text-orange-300">Latence:</span> 0-5 secondes • Requêtes HTTP répétées
+          </p>
+        </div>
+      </section>
+
+      <!-- WebSocket Section -->
+      <section class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 border border-white/20 shadow-2xl hover:scale-[1.02] transition-transform duration-300">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+            <span class="text-3xl">⚡</span>
+            WebSocket
+          </h2>
+          <span class="bg-green-500/20 text-green-300 text-xs font-semibold px-3 py-1 rounded-full border border-green-500/30">
+            Temps réel
+          </span>
+        </div>
+
+        <div class="flex items-center justify-center gap-8 my-10">
+          <button id="ws-dec" 
+                  class="w-16 h-16 bg-gradient-to-br from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white text-3xl font-bold rounded-2xl shadow-lg hover:shadow-red-500/50 transition-all duration-200 hover:scale-110 active:scale-95">
+            −
+          </button>
+          
+          <div id="ws-value" 
+               class="text-7xl font-extrabold text-white tabular-nums min-w-[120px] text-center">
+            0
+          </div>
+          
+          <button id="ws-inc" 
+                  class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white text-3xl font-bold rounded-2xl shadow-lg hover:shadow-green-500/50 transition-all duration-200 hover:scale-110 active:scale-95">
+            +
+          </button>
+        </div>
+
+        <div class="bg-black/20 rounded-xl p-4 border border-white/10">
+          <div class="flex items-center justify-between">
+            <p class="text-purple-200 text-sm">
+              <span class="font-semibold text-green-300">Latence:</span> &lt; 100ms • Connexion persistante
+            </p>
+            <p id="ws-status" class="text-xs font-semibold text-yellow-400 animate-pulse">
+              Connexion...
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Info Banner -->
+    <div class="bg-purple-500/10 backdrop-blur-sm border border-purple-500/30 rounded-2xl p-6 text-center">
+      <p class="text-purple-200">
+        <span class="font-bold text-white">💡 Astuce :</span> 
+        Ouvrez cette page dans deux onglets différents pour observer la synchronisation en temps réel
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="/static/polling.js"></script>
+  <script src="/static/ws.js"></script>
+
+</body>
+</html>
